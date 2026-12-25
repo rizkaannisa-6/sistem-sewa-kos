@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FacilityController;
+use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +22,13 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:pemilik_kos')->group(function () {
         Route::resource('/user', UserController::class);
+        Route::resource('/property', PropertyController::class)->except(['index', 'show']);
+        Route::resource('/facility', FacilityController::class)->except(['index', 'show']);
+    });
+
+    Route::middleware('role:pemilik_kos,pengelola')->group(function () {
+        Route::resource('/property', PropertyController::class)->only(['index', 'show']);
+        Route::resource('/facility', FacilityController::class)->only(['index', 'show']);
     });
 
     Route::get('/setting', [SettingController::class, 'index'])->name('setting.index');

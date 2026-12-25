@@ -169,6 +169,24 @@
                                 <span>Setting</span>
                             </a>
                         </li>
+                        @if (in_array(auth()->user()?->role, ['pemilik_kos', 'pengelola'], true))
+                            <li>
+                                <a href="{{ route('property.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('property.*') ? 'active' : '' }}"
+                                    data-nav="Properti Kos">
+                                    <i class="fa-solid fa-building"></i>
+                                    <span>Properti Kos</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('facility.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('facility.*') ? 'active' : '' }}"
+                                    data-nav="Fasilitas">
+                                    <i class="fa-solid fa-couch"></i>
+                                    <span>Fasilitas</span>
+                                </a>
+                            </li>
+                        @endif
                         @if (auth()->user()?->role === 'pemilik_kos')
                             <li>
                                 <a href="{{ route('user.index') }}"
