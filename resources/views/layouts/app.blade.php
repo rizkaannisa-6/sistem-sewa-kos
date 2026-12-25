@@ -71,7 +71,7 @@
                     aria-label="Ganti User">
                     @foreach ($switchUsers as $switchUser)
                         <option value="{{ $switchUser->id }}" @selected(auth()->id() === $switchUser->id)>
-                            {{ $switchUser->name }} ({{ $switchUser->role }})
+                            {{ $switchUser->name }} ({{ $switchUser->role_label }})
                         </option>
                     @endforeach
                 </select>
@@ -169,7 +169,7 @@
                                 <span>Setting</span>
                             </a>
                         </li>
-                        @if (auth()->user()?->role === 'Superadmin')
+                        @if (auth()->user()?->role === 'pemilik_kos')
                             <li>
                                 <a href="{{ route('user.index') }}"
                                     class="nav-link-item {{ request()->routeIs('user.*') ? 'active' : '' }}"

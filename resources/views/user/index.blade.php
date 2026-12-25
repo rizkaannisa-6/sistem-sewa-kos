@@ -31,7 +31,16 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
-                            <td>{{ $user->role }}</td>
+                            <td>
+                                @php
+                                    $roleBadge = match ($user->role) {
+                                        'pemilik_kos' => 'bg-success-subtle text-success border border-success-subtle',
+                                        'pengelola' => 'bg-warning-subtle text-warning-emphasis border border-warning-subtle',
+                                        default => 'bg-info-subtle text-info-emphasis border border-info-subtle',
+                                    };
+                                @endphp
+                                <span class="badge {{ $roleBadge }}">{{ $user->role_label }}</span>
+                            </td>
                             <td class="text-center text-nowrap">
                                 <div class="action-group">
                                     <button type="button" class="btn-action btn-action-detail" title="Detail"

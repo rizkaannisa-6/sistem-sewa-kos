@@ -17,6 +17,20 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLES = [
+        'pemilik_kos' => 'Pemilik Kos',
+        'pengelola' => 'Pengelola',
+        'penyewa' => 'Penyewa',
+    ];
+
+    /**
+     * Get human-readable role label.
+     */
+    public function getRoleLabelAttribute(): string
+    {
+        return self::ROLES[$this->role] ?? ucfirst(str_replace('_', ' ', (string) $this->role));
+    }
+
     /**
      * Get the attributes that should be cast.
      *

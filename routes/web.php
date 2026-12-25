@@ -18,7 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/edit', [DashboardController::class, 'edit'])->name('dashboard.edit');
     Route::put('/dashboard/edit', [DashboardController::class, 'update'])->name('dashboard.update');
 
-    Route::middleware('role:Superadmin')->group(function () {
+    Route::middleware('role:pemilik_kos')->group(function () {
         Route::resource('/user', UserController::class);
     });
 

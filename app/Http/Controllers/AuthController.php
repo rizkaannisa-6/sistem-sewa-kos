@@ -72,6 +72,6 @@ class AuthController extends Controller
 
         return redirect()
             ->route('dashboard.index')
-            ->with('success', 'Berhasil berpindah ke akun ' . $user->name . ' (' . $user->role . ').');
+            ->with('success', 'Berhasil berpindah ke akun ' . $user->name . ' (' . $user->role_label . ').');
     }
 }

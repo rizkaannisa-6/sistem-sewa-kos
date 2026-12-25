@@ -14,7 +14,7 @@
                             <span class="sun-badge" aria-hidden="true">☀️</span>
                         </h1>
                         <p class="hero-subtitle">
-                            Role Anda adalah <strong>{{ auth()->user()->role }}</strong>. Kelola data dengan cepat,
+                            Role Anda adalah <strong>{{ auth()->user()->role_label }}</strong>. Kelola data dengan cepat,
                             pantau perkembangan secara real-time, dan ciptakan performa terbaik hari ini.
                         </p>
                         <a href="{{ route('dashboard.show') }}" class="btn btn-lime">
@@ -47,30 +47,42 @@
                     </div>
 
                     @php
-                        $superadminPct = $totalUsers > 0 ? round(($superadminCount / $totalUsers) * 100, 1) : 0;
-                        $adminPct = $totalUsers > 0 ? round(($adminCount / $totalUsers) * 100, 1) : 0;
+                        $pemilikKosPct = $totalUsers > 0 ? round(($pemilikKosCount / $totalUsers) * 100, 1) : 0;
+                        $pengelolaPct = $totalUsers > 0 ? round(($pengelolaCount / $totalUsers) * 100, 1) : 0;
+                        $penyewaPct = $totalUsers > 0 ? round(($penyewaCount / $totalUsers) * 100, 1) : 0;
                     @endphp
 
                     <div class="visit-breakdown mt-3">
                         <div class="visit-row">
                             <span class="legend-item fw-medium">
                                 <span class="dot dot-dark-green"></span>
-                                Superadmin
+                                Pemilik Kos
                             </span>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="fw-semibold">{{ number_format($superadminCount) }}</span>
-                                <span class="trend-badge trend-up">{{ $superadminPct }}%</span>
+                                <span class="fw-semibold">{{ number_format($pemilikKosCount) }}</span>
+                                <span class="trend-badge trend-up">{{ $pemilikKosPct }}%</span>
                             </div>
                         </div>
 
                         <div class="visit-row">
                             <span class="legend-item fw-medium">
                                 <span class="dot dot-amber"></span>
-                                Admin
+                                Pengelola
                             </span>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="fw-semibold">{{ number_format($adminCount) }}</span>
-                                <span class="trend-badge trend-up">{{ $adminPct }}%</span>
+                                <span class="fw-semibold">{{ number_format($pengelolaCount) }}</span>
+                                <span class="trend-badge trend-up">{{ $pengelolaPct }}%</span>
+                            </div>
+                        </div>
+
+                        <div class="visit-row">
+                            <span class="legend-item fw-medium">
+                                <span class="dot" style="background-color: #0d9488;"></span>
+                                Penyewa
+                            </span>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-semibold">{{ number_format($penyewaCount) }}</span>
+                                <span class="trend-badge trend-up">{{ $penyewaPct }}%</span>
                             </div>
                         </div>
                     </div>
@@ -80,7 +92,7 @@
 
         <!-- ROW 2: Jumlah User Berdasarkan Role -->
         <div class="row g-4">
-            <div class="col-md-4">
+            <div class="col-md-3 col-sm-6">
                 <div class="dash-card kpi-card h-100">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <h3 class="card-heading mb-0">Total User</h3>
@@ -95,33 +107,48 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3 col-sm-6">
                 <div class="dash-card kpi-card h-100">
                     <div class="d-flex justify-content-between align-items-start mb-3">
-                        <h3 class="card-heading mb-0">Superadmin</h3>
+                        <h3 class="card-heading mb-0">Pemilik Kos</h3>
                         <div class="kpi-icon-box kpi-icon-amber">
-                            <i class="fa-solid fa-user-shield"></i>
+                            <i class="fa-solid fa-user-tie"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-baseline gap-2">
-                        <span class="metric-value-md">{{ number_format($superadminCount) }}</span>
+                        <span class="metric-value-md">{{ number_format($pemilikKosCount) }}</span>
                     </div>
-                    <div class="text-muted-soft small mt-1">Pengguna dengan role Superadmin</div>
+                    <div class="text-muted-soft small mt-1">Pengguna dengan role Pemilik Kos</div>
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3 col-sm-6">
                 <div class="dash-card kpi-card h-100">
                     <div class="d-flex justify-content-between align-items-start mb-3">
-                        <h3 class="card-heading mb-0">Admin</h3>
+                        <h3 class="card-heading mb-0">Pengelola</h3>
                         <div class="kpi-icon-box kpi-icon-teal">
                             <i class="fa-solid fa-user-gear"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-baseline gap-2">
-                        <span class="metric-value-md">{{ number_format($adminCount) }}</span>
+                        <span class="metric-value-md">{{ number_format($pengelolaCount) }}</span>
                     </div>
-                    <div class="text-muted-soft small mt-1">Pengguna dengan role Admin</div>
+                    <div class="text-muted-soft small mt-1">Pengguna dengan role Pengelola</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="dash-card kpi-card h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h3 class="card-heading mb-0">Penyewa</h3>
+                        <div class="kpi-icon-box kpi-icon-green">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-baseline gap-2">
+                        <span class="metric-value-md">{{ number_format($penyewaCount) }}</span>
+                    </div>
+                    <div class="text-muted-soft small mt-1">Pengguna dengan role Penyewa</div>
                 </div>
             </div>
         </div>
@@ -139,10 +166,10 @@
                 new Chart(ctx, {
                     type: "doughnut",
                     data: {
-                        labels: ["Superadmin", "Admin"],
+                        labels: ["Pemilik Kos", "Pengelola", "Penyewa"],
                         datasets: [{
-                            data: [{{ $superadminCount }}, {{ $adminCount }}],
-                            backgroundColor: ["#165d4b", "#f5b638"],
+                            data: [{{ $pemilikKosCount }}, {{ $pengelolaCount }}, {{ $penyewaCount }}],
+                            backgroundColor: ["#165d4b", "#f5b638", "#0d9488"],
                             hoverOffset: 5,
                             borderWidth: 0
                         }]

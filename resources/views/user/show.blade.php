@@ -19,7 +19,7 @@
                 <tr>
                     <th class="text-muted fw-medium">Role</th>
                     <td>:</td>
-                    <td class="fw-bold">{{ $user->role }}</td>
+                    <td class="fw-bold">{{ $user->role_label }}</td>
                 </tr>
                 <tr>
                     <th class="text-muted fw-medium">Dibuat Pada</th>

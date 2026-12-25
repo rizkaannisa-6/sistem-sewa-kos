@@ -40,7 +40,7 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
-            'role' => ['required', 'in:Superadmin,Admin'],
+            'role' => ['required', 'in:pemilik_kos,pengelola,penyewa'],
             'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
@@ -112,7 +112,7 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:6', 'confirmed'],
-            'role' => ['required', 'in:Superadmin,Admin'],
+            'role' => ['required', 'in:pemilik_kos,pengelola,penyewa'],
             'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
@@ -168,6 +168,10 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
+        if (auth()->id() === $user->id) {
+            return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
+        }
+
         try {
             $avatar = $user->avatar;
 

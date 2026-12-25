@@ -17,8 +17,9 @@ class DashboardController extends Controller
         return view('dashboard.index', [
             'title' => 'Dashboard',
             'totalUsers' => User::count(),
-            'superadminCount' => User::where('role', 'Superadmin')->count(),
-            'adminCount' => User::where('role', 'Admin')->count(),
+            'pemilikKosCount' => User::where('role', 'pemilik_kos')->count(),
+            'pengelolaCount' => User::where('role', 'pengelola')->count(),
+            'penyewaCount' => User::where('role', 'penyewa')->count(),
         ]);
     }
 
