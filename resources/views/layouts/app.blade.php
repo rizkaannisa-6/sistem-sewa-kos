@@ -186,6 +186,14 @@
                                     <span>Fasilitas</span>
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('room.index') }}"
+                                    class="nav-link-item {{ request()->routeIs('room.*') ? 'active' : '' }}"
+                                    data-nav="Kamar Kos">
+                                    <i class="fa-solid fa-bed"></i>
+                                    <span>Kamar Kos</span>
+                                </a>
+                            </li>
                         @endif
                         @if (auth()->user()?->role === 'pemilik_kos')
                             <li>
